@@ -10,6 +10,7 @@ import NimbleViews
 import NimbleExtensions
 import UniformTypeIdentifiers
 import CoreData
+import Zip
 
 // MARK: - Model
 struct FileItem: Identifiable, Hashable {
@@ -75,6 +76,10 @@ struct FileItem: Identifiable, Hashable {
 	
 	var isInstallable: Bool {
 		!isDirectory && (pathExtension == "ipa" || pathExtension == "tipa")
+	}
+	
+	var isZip: Bool {
+		!isDirectory && pathExtension == "zip"
 	}
 }
 
@@ -343,6 +348,9 @@ struct FileListView: View {
 			Button(.localized("Signature"), systemImage: "signature") { _prepare(item, install: false) }
 			Button(.localized("Install"), systemImage: "square.and.arrow.down") { _prepare(item, install: true) }
 		}
+		if item.isZip {
+			Button(.localized("Unzip"), systemImage: "doc.zipper") { _unzip(item) }
+		}
 		Button(.localized("Share"), systemImage: "square.and.arrow.up") {
 			UIActivityViewController.show(activityItems: [item.url])
 		}
@@ -455,6 +463,44 @@ struct FileListView: View {
 			_reload(item.url.deletingLastPathComponent())
 		} catch {
 			_errorMessage = error.localizedDescription
+		}
+	}
+	
+	private func _unzip(_ item: FileItem) {
+		_preparingText = .localized("Unzipping…")
+		_isPreparingPackage = true
+		_selectedItem = nil
+		
+		let directory = item.url.deletingLastPathComponent()
+		let baseName = item.url.deletingPathExtension().lastPathComponent
+		var destination = directory.appendingPathComponent(baseName, isDirectory: true)
+		var attempt = 1
+		while FileManager.default.fileExists(atPath: destination.path) {
+			destination = directory.appendingPathComponent("\(baseName) \(attempt)", isDirectory: true)
+			attempt += 1
+		}
+		
+		Task.detached(priority: .userInitiated) {
+			do {
+				try FileManager.default.createDirectoryIfNeeded(at: destination)
+				try Zip.unzipFile(
+					item.url,
+					destination: destination,
+					overwrite: true,
+					password: nil,
+					progress: nil
+				)
+				await MainActor.run {
+					_isPreparingPackage = false
+					_reload(directory)
+					_path.append(destination)
+				}
+			} catch {
+				await MainActor.run {
+					_isPreparingPackage = false
+					_errorMessage = error.localizedDescription
+				}
+			}
 		}
 	}
 	
