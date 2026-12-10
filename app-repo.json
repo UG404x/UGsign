@@ -1,14 +1,14 @@
 {
   "name": "iOS-UG Repository",
   "identifier": "io.github.jahid2025usa-gif.ugsign",
-  "iconURL": "https://raw.githubusercontent.com/jahid2025usa-gif/UGsign/main/.github/landing.png",
+  "iconURL": "https://raw.githubusercontent.com/UG404x/UGsign/main/.github/landing.png",
   "website": "https://ios-ug.github.io",
   "apps": [
     {
       "name": "UG Sign",
       "bundleIdentifier": "com.ug404.UGSign",
       "developerName": "iOS-UG",
-      "iconURL": "https://raw.githubusercontent.com/jahid2025usa-gif/UGsign/main/.github/landing.png",
+      "iconURL": "https://raw.githubusercontent.com/UG404x/UGsign/main/.github/landing.png",
       "localizedDescription": "UG Sign is a free on-device iOS application manager and signer with an eSign-inspired interface.",
       "subtitle": "On-device IPA signing",
       "tintColor": "0A84FF",
@@ -17,14 +17,80 @@
           "version": "2.9.0",
           "date": "2026-11-21T00:00:00Z",
           "size": 12598584,
-          "downloadURL": "https://github.com/jahid2025usa-gif/UGsign/releases/latest/download/UGSign.ipa"
+          "downloadURL": "https://github.com/UG404x/UGsign/releases/latest/download/UGSign.ipa"
         }
       ],
       "appPermissions": {},
       "version": "2.9.0",
       "versionDate": "2026-11-21T00:00:00Z",
       "size": 12598584,
-      "downloadURL": "https://github.com/jahid2025usa-gif/UGsign/releases/latest/download/UGSign.ipa"
+      "downloadURL": "https://github.com/UG404x/UGsign/releases/latest/download/UGSign.ipa"
+    },
+    {
+      "name": "WQFiles",
+      "bundleIdentifier": "cz.kolbi.wqfiles",
+      "developerName": "kolbicz",
+      "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+      "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27. Copy files into app folders, no jailbreak needed.",
+      "subtitle": "File manager for iOS 26/27",
+      "tintColor": "5856D6",
+      "versions": [
+        {
+          "version": "0.9.50",
+          "date": "2026-12-07T19:05:23Z",
+          "size": 3618141,
+          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.50/WQFiles.ipa"
+        }
+      ],
+      "appPermissions": {},
+      "version": "0.9.50",
+      "versionDate": "2026-12-07T19:05:23Z",
+      "size": 3618141,
+      "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.50/WQFiles.ipa"
+    },
+    {
+      "name": "Erosion",
+      "bundleIdentifier": "com.jbdotparty.Erosion",
+      "developerName": "jailbreakdotparty",
+      "iconURL": "https://raw.githubusercontent.com/jailbreakdotparty/Erosion/main/PreviewIcon.png",
+      "localizedDescription": "Open-source file browser and customization tool for iOS 26 and 27, built on worse_query. No jailbreak needed.",
+      "subtitle": "File browser & customization",
+      "tintColor": "FF375F",
+      "versions": [
+        {
+          "version": "1.0",
+          "date": "2026-12-08T06:45:34Z",
+          "size": 2464766,
+          "downloadURL": "https://github.com/jailbreakdotparty/Erosion/releases/download/1.0/Erosion_v1.0.ipa"
+        }
+      ],
+      "appPermissions": {},
+      "version": "1.0",
+      "versionDate": "2026-12-08T06:45:34Z",
+      "size": 2464766,
+      "downloadURL": "https://github.com/jailbreakdotparty/Erosion/releases/download/1.0/Erosion_v1.0.ipa"
+    },
+    {
+      "name": "WQManager",
+      "bundleIdentifier": "mumu.pduola.WQManager",
+      "developerName": "hseons",
+      "iconURL": "https://raw.githubusercontent.com/hseons/WQManager/main/WQManager/WQManager/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+      "localizedDescription": "App data manager, backup tool and per-app cache cleaner for iOS 26 and newer, built on worse_query.",
+      "subtitle": "App data manager & backup",
+      "tintColor": "30D158",
+      "versions": [
+        {
+          "version": "0.7.0",
+          "date": "2026-12-08T09:50:08Z",
+          "size": 1343436,
+          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.0/WQManager-0.7.0.ipa"
+        }
+      ],
+      "appPermissions": {},
+      "version": "0.7.0",
+      "versionDate": "2026-12-08T09:50:08Z",
+      "size": 1343436,
+      "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.0/WQManager-0.7.0.ipa"
     }
   ],
   "news": [
@@ -33,6 +99,7 @@
       "identifier": "ugsign-about",
       "caption": "UG Sign signs and installs IPA files directly on your iPhone or iPad. Import a certificate in Settings, then import an IPA from the Files tab to get started.",
       "tintColor": "0A84FF",
+      "imageURL": "https://raw.githubusercontent.com/UG404x/UGsign/main/.github/landing.png",
       "date": "2026-11-21",
       "url": "https://ios-ug.github.io",
       "notify": false
