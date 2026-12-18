@@ -9,8 +9,8 @@ workflows:
     environment:
       xcode: latest
       vars:
-        XCODE_PROJECT: "SayoSign.xcodeproj"
-        XCODE_SCHEME: "SayoSign"
+        XCODE_PROJECT: "UGSign.xcodeproj"
+        XCODE_SCHEME: "UGSign"
     triggering:
       events:
         - push
@@ -54,7 +54,7 @@ workflows:
           set -e
           brew install xcodegen
           xcodegen generate
-          ls -la SayoSign.xcodeproj
+          ls -la UGSign.xcodeproj
       - name: Build unsigned Release for iphoneos
         script: |
           set -o pipefail
@@ -65,13 +65,13 @@ workflows:
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
             build 2>&1 | tee xcodebuild.log | grep -E "error:|BUILD" || true
           grep -q "BUILD SUCCEEDED" xcodebuild.log
-          test -f DerivedData/Build/Products/Release-iphoneos/SayoSign.app/Info.plist
+          test -f DerivedData/Build/Products/Release-iphoneos/UGSign.app/Info.plist
       - name: Package UGSign.ipa
         script: |
           set -e
           rm -rf Payload UGSign.ipa
           mkdir -p Payload
-          cp -R DerivedData/Build/Products/Release-iphoneos/SayoSign.app Payload/
+          cp -R DerivedData/Build/Products/Release-iphoneos/UGSign.app Payload/UGSign.app
           zip -qry UGSign.ipa Payload
           ls -la UGSign.ipa
     artifacts:
