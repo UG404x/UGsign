@@ -1,0 +1,86 @@
+# UG Sign 3.0 — Codemagic build
+# Based on SayoSign by murk · GPL-3.0 · https://github.com/Asuka4scape-team/SayoSign
+# Unsigned IPA build (sign later with certificate / Apple ID in UG Sign itself).
+workflows:
+  ug-sign-3:
+    name: UG Sign 3.0 unsigned IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      xcode: latest
+      vars:
+        XCODE_PROJECT: "SayoSign.xcodeproj"
+        XCODE_SCHEME: "SayoSign"
+    triggering:
+      events:
+        - push
+      branch_patterns:
+        - pattern: "ug-sign-3"
+          include: true
+          source: true
+        - pattern: "main"
+          include: true
+          source: true
+    scripts:
+      - name: Unpack source zip if present
+        script: |
+          set -e
+          if [ -f UGSign-3.0-source.zip ]; then
+            echo "Found UGSign-3.0-source.zip, unpacking over checkout"
+            rm -rf /tmp/ug3 && mkdir -p /tmp/ug3
+            unzip -o UGSign-3.0-source.zip -d /tmp/ug3
+            rsync -a --exclude .git /tmp/ug3/ ./
+          else
+            echo "No source zip, using checked-out source"
+          fi
+          ls project.yml app/Sources/UGDesignViews.swift
+      - name: Show Xcode version
+        script: |
+          xcodebuild -version
+          sw_vers
+      - name: Install Rust and build idevice bridge
+        script: |
+          set -e
+          if ! command -v cargo >/dev/null 2>&1; then
+            curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+            source "$HOME/.cargo/env"
+          fi
+          rustup target add aarch64-apple-ios
+          cd rust/sayoidev
+          IPHONEOS_DEPLOYMENT_TARGET=15.0 cargo build --release --target aarch64-apple-ios
+          ls -la target/aarch64-apple-ios/release/libsayoidev.a
+      - name: Install XcodeGen and generate project
+        script: |
+          set -e
+          brew install xcodegen
+          xcodegen generate
+          ls -la SayoSign.xcodeproj
+      - name: Build unsigned Release for iphoneos
+        script: |
+          set -o pipefail
+          xcodebuild -project "$XCODE_PROJECT" -scheme "$XCODE_SCHEME" \
+            -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath DerivedData \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            build 2>&1 | tee xcodebuild.log | grep -E "error:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" xcodebuild.log
+          test -f DerivedData/Build/Products/Release-iphoneos/SayoSign.app/Info.plist
+      - name: Package UGSign.ipa
+        script: |
+          set -e
+          rm -rf Payload UGSign.ipa
+          mkdir -p Payload
+          cp -R DerivedData/Build/Products/Release-iphoneos/SayoSign.app Payload/
+          zip -qry UGSign.ipa Payload
+          ls -la UGSign.ipa
+    artifacts:
+      - UGSign.ipa
+      - xcodebuild.log
+    publishing:
+      email:
+        recipients:
+          - jahid.2025usa@gmail.com
+        notify:
+          success: true
+          failure: true
